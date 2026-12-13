@@ -28,6 +28,8 @@ public class Product {
 	
 	private Double Price;
 	
+	private String Brand;
+	
 	@OneToMany(mappedBy="product")
 	private List<OrderItem> orderItems;
 }

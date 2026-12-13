@@ -1,10 +1,14 @@
 package com.dcl.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,8 +26,6 @@ public class Cart {
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private Integer cartId;
 	
-	private Integer quantity;
-	
 	private Double TotalPriceofProduct;
 	
 	private Double finalAmount;
@@ -31,5 +33,8 @@ public class Cart {
 	@OneToOne
 	@JoinColumn(name="userId")
 	private User user;
+	
+	@OneToMany(mappedBy = "cart")
+     private List<CartItem> cartItems = new ArrayList<>();
 	
 }

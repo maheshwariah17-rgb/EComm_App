@@ -8,6 +8,7 @@ import org.springframework.boot.SpringApplication;
 	import org.springframework.context.ConfigurableApplicationContext;
 	
 	import com.dcl.entity.Cart;
+import com.dcl.entity.CartItem;
 import com.dcl.entity.OrderItem;
 import com.dcl.entity.Orders;
 import com.dcl.entity.Payment;
@@ -16,7 +17,8 @@ import com.dcl.entity.Profile;
 	import com.dcl.entity.Role;
 	import com.dcl.entity.User;
 	import com.dcl.enums.RoleName;
-	import com.dcl.repository.CartRepository;
+import com.dcl.repository.CartItemRepository;
+import com.dcl.repository.CartRepository;
 	import com.dcl.repository.OrderItemRepository;
 	import com.dcl.repository.OrdersRepository;
 import com.dcl.repository.PaymentRepository;
@@ -38,6 +40,7 @@ import com.dcl.repository.ProductRepository;
 			ProductRepository prrepo=context.getBean(ProductRepository.class);
 			OrderItemRepository oirepo=context.getBean(OrderItemRepository.class);
 			PaymentRepository payrepo=context.getBean(PaymentRepository.class);
+			CartItemRepository cirepo=context.getBean(CartItemRepository.class);
 			
 //			 User u1 = new User();
 //	       u1.setEmail("mahi@gmail.com");
@@ -139,6 +142,85 @@ import com.dcl.repository.ProductRepository;
 			payment.setOrders(order);
 
 			payrepo.save(payment);
+			
+//			CartItem item =cirepo.findByCart_CartIdAndProduct_ProductId(
+//				        Cart.getCartId(), ProductId);
+//
+//				if (item != null) {
+//
+//				    item.setQuantity(item.getQuantity() + quantity);
+//
+//				} else {
+//
+//				    item = new CartItem();
+//				    item.setCart(Cart);
+//				    item.setProduct(product);
+//				    item.setQuantity(quantity);
+//				}
+//
+//				cirepo.save(item);
+			
+/**
+	        // 1. Get existing Cart
+	        Integer cartId = 1;
+
+	        Cart cart = crepo.findById(cartId)
+	                .orElseThrow(() ->
+	                    new RuntimeException("Cart not found"));
+
+	        // 2. Get selected Product
+	        Integer productId = 2;
+
+	        Product product = prrepo.findById(productId)
+	                .orElseThrow(() ->
+	                    new RuntimeException("Product not found"));
+
+	        // 3. Select quantity
+	        Integer quantity = 2;
+
+	        // 4. Check whether product already exists
+	        CartItem item =
+	                cirepo.findByCart_CartIdAndProduct_ProductId(
+	                        cartId, productId);
+
+	        if (item != null) {
+
+	            // Product already exists
+	            item.setQuantity(item.getQuantity() + quantity);
+
+	            System.out.println("Quantity updated");
+
+	        } else {
+
+	            // 5. Create new CartItem object
+	            item = new CartItem();
+
+	            item.setCart(cart);
+	            item.setProduct(product);
+	            item.setQuantity(quantity);
+
+	            System.out.println("New CartItem created");
+	        }
+
+	        // 6. Save CartItem
+	        cirepo.save(item);
+
+	        // 7. Update Cart total
+	        double total = cart.getTotalPriceOfProduct()
+	                + (product.getPrice() * quantity);
+
+	        cart.setTotalPriceOfProduct(total);
+	        cart.setFinalAmount(total);
+
+	        crepo.save(cart);
+
+	        System.out.println("Product added to Cart successfully!");
+
+	        System.out.println("Product: " + product.getProductName());
+	        System.out.println("Brand: " + product.getBrand());
+	        System.out.println("Quantity: " + item.getQuantity());
+	        System.out.println("Total Price: " + cart.getTotalPriceOfProduct());
+**/			
 		}
 	
 	}
